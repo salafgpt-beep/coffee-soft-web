@@ -4,7 +4,6 @@ import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { Services } from "./components/Services";
 import { LiveDemos } from "./components/LiveDemos";
-import { Testimonials } from "./components/Testimonials";
 import { HowWeWork } from "./components/HowWeWork";
 import { FAQ } from "./components/FAQ";
 import { ContactFooter } from "./components/ContactFooter";
@@ -22,7 +21,6 @@ export default function App() {
         <Hero />
         <Services />
         <LiveDemos onSelectDemo={setActiveDemo} />
-        <Testimonials onSelectDemo={setActiveDemo} />
         <HowWeWork />
         <FAQ />
       </main>
