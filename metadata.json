@@ -1,0 +1,6 @@
+{
+  "name": "کۆفی سۆفت | Coffee Soft",
+  "description": "وێبسایتی فەرمی کۆفی سۆفت بۆ درووستکردنی وێبسایت، ئەپڵیکەیشن، مینیوی دیجیتاڵی و سیستەمی زیرەک بە زمانی کوردی.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
