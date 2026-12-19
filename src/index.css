@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/*
+ * Coffee Soft (کۆفی سۆفت) Kurdish Typography & Color System
+ *
+ * Uses Google's full-coverage Central Kurdish (ckb) webfonts directly
+ * (Noto Kufi Arabic for headings, Noto Sans Arabic for body) so incomplete
+ * locally installed fonts cannot hijack part of a word and disconnect
+ * Kurdish-specific letters (ێ، ڵ، ڤ، ۆ، ڕ، ە، گ، چ، پ، ژ).
+ */
+
+@theme {
+  --color-espresso-black: #0f0b09;
+  --color-espresso: #1e1612;
+  --color-surface-card: #1a130f;
+  --color-oak: #6f4e37;
+  --color-gold: #e68a2e;
+  --color-gold-hover: #f0973e;
+  --color-cream: #f7f2eb;
+
+  --font-heading: "Noto Kufi Arabic", "Noto Sans Arabic", sans-serif;
+  --font-body: "Noto Sans Arabic", sans-serif;
+  --font-mono-latin: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #0f0b09;
+  --bg-espresso: #1e1612;
+  --bg-card: #1a130f;
+  --border-gold: rgba(230, 138, 46, 0.25);
+  --border-gold-strong: rgba(230, 138, 46, 0.5);
+  --accent-oak: #6f4e37;
+  --accent-gold: #e68a2e;
+  --glow-gold: rgba(230, 138, 46, 0.18);
+  --text-heading: #ffffff;
+  --text-body: #f7f2eb;
+  --text-muted: #c8b8a6;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-body);
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-body);
+  font-family: var(--font-body);
+  direction: rtl;
+  letter-spacing: normal !important;
+  font-feature-settings: normal;
+  font-variant-ligatures: normal;
+  overflow-x: clip;
+}
+
+/* Preserve full OpenType cursive joining on ALL Kurdish text across browsers */
+html[dir="rtl"] body,
+html[lang="ckb"] body,
+h1, h2, h3, h4, h5, h6,
+p, a, span, button, li, label, input, textarea, summary, div {
+  letter-spacing: normal !important;
+  font-feature-settings: normal;
+  font-variant-ligatures: normal;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  text-wrap: balance;
+}
+
+/* Explicit utility for English text, URLs, phone numbers, and @coffee.soft.krd */
+.font-latin-mono {
+  font-family: var(--font-mono-latin);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.tabular-nums-clean {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm circular glow matching the Coffee Soft brand logo */
+.gold-glow-bg {
+  background: radial-gradient(circle, rgba(230, 138, 46, 0.18) 0%, rgba(230, 138, 46, 0.05) 45%, transparent 72%);
+}
+
+.gold-button {
+  background-color: #e68a2e;
+  color: #1e1612;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-button:hover {
+  background-color: #f0973e;
+  box-shadow: 0 0 28px rgba(230, 138, 46, 0.28);
+  transform: translateY(-1px);
+}
+
+.gold-button:active {
+  transform: translateY(0);
+}
+
+.gold-outline-button {
+  border: 1px solid rgba(230, 138, 46, 0.4);
+  color: #f7f2eb;
+  background-color: rgba(26, 19, 15, 0.65);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-outline-button:hover {
+  border-color: #e68a2e;
+  background-color: rgba(230, 138, 46, 0.12);
+  color: #ffffff;
+}
+
+.coffee-card {
+  background-color: #1a130f;
+  border: 1px solid rgba(230, 138, 46, 0.25);
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.coffee-card:hover {
+  border-color: rgba(230, 138, 46, 0.55);
+  box-shadow: 0 18px 40px -20px rgba(230, 138, 46, 0.18);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
